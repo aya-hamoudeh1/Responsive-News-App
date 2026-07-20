@@ -7,18 +7,19 @@ class AppDrawer extends StatelessWidget {
   Widget build(BuildContext context) {
     return Drawer(
       child: ListView(
-        padding: EdgeInsets.zero,
+        padding: .zero,
         children: [
-          const DrawerHeader(
-            decoration: BoxDecoration(color: Color(0xFF4A90E2)),
+          DrawerHeader(
+            decoration: BoxDecoration(color: const Color(0xFF4A90E2)),
             child: Text('News Categories'),
           ),
-          ListTile(leading: Icon(Icons.article), title: Text("data")),
-          ListTile(leading: Icon(Icons.article), title: Text("data")),
-          ListTile(leading: Icon(Icons.article), title: Text("data")),
-          ListTile(leading: Icon(Icons.article), title: Text("data")),
+          ListTile(leading: Icon(Icons.article), title: Text('data')),
+          ListTile(leading: Icon(Icons.article), title: Text('data')),
+          ListTile(leading: Icon(Icons.article), title: Text('data')),
+          ListTile(leading: Icon(Icons.article), title: Text('data')),
           Divider(),
-          ListTile(leading: Icon(Icons.article), title: Text("data")),
+          ListTile(leading: Icon(Icons.article), title: Text('data')),
+
         ],
       ),
     );

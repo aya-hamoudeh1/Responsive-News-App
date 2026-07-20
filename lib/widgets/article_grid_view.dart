@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
-import 'package:responsive_session_example/article_data.dart';
+
+import '../model/article_data.dart';
 
 class ArticleGridView extends StatelessWidget {
   final List<Article> articles;
@@ -10,9 +11,10 @@ class ArticleGridView extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        int crossAxisCount = (constraints.maxWidth / 350).floor();
+        int crossAxisCount = (constraints.maxWidth / 350).floor(); // 1 X ==> 2
+
         return MasonryGridView.count(
-          padding: EdgeInsets.all(16),
+          padding: .all(16),
           crossAxisCount: crossAxisCount < 2 ? 2 : crossAxisCount,
           mainAxisSpacing: 16,
           crossAxisSpacing: 16,
@@ -21,31 +23,28 @@ class ArticleGridView extends StatelessWidget {
             final article = articles[index];
             return Card(
               elevation: 2,
-              clipBehavior: Clip.antiAlias,
+              clipBehavior: .antiAlias,
               child: Column(
                 crossAxisAlignment: .start,
                 children: [
                   Image.network(
                     article.imageUrl,
                     width: double.infinity,
-                    fit: BoxFit.cover,
+                    fit: .cover,
                   ),
                   Padding(
-                    padding: EdgeInsets.all(12),
+                    padding: .all(12),
                     child: Column(
                       crossAxisAlignment: .start,
                       children: [
                         Text(
                           article.title,
-                          style: TextStyle(
-                            fontSize: 18,
-                            fontWeight: FontWeight.bold,
-                          ),
+                          style: TextStyle(fontSize: 18, fontWeight: .bold),
                         ),
                         SizedBox(height: 8),
                         Text(
                           article.description,
-                          style: Theme.of(context).textTheme.bodySmall,
+                          style: TextStyle(fontSize: 16),
                         ),
                       ],
                     ),

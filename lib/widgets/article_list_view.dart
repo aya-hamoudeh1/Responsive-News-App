@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:responsive_session_example/article_data.dart';
+import 'package:responsive_session_example/model/article_data.dart';
 
 class ArticleListView extends StatelessWidget {
   final List<Article> articles;
@@ -14,37 +14,34 @@ class ArticleListView extends StatelessWidget {
         return Card(
           margin: EdgeInsets.symmetric(horizontal: 12, vertical: 8),
           elevation: 2,
-          clipBehavior: Clip.antiAlias,
+          clipBehavior: .antiAlias,
           child: Row(
             children: [
               Image.network(
                 article.imageUrl,
                 width: 120,
                 height: 120,
-                fit: BoxFit.cover,
+                fit: .cover,
               ),
               Expanded(
                 child: Padding(
-                  padding: EdgeInsets.all(12),
-                  child: Column(crossAxisAlignment: .start,
+                  padding: .all(12),
+                  child: Column(
+                    crossAxisAlignment: .start,
                     children: [
                       Text(
                         article.title,
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                        ),
+                        style: TextStyle(fontSize: 18, fontWeight: .bold),
                       ),
-                      SizedBox(height: 8),
+                      SizedBox(height: 8,),
                       Text(
                         article.description,
-                        style: Theme.of(context).textTheme.bodySmall,
+                        style: TextStyle(fontSize: 16),
                         maxLines: 3,
-                        overflow: TextOverflow.ellipsis,
+                        overflow: .ellipsis,
                       ),
                     ],
                   ),
-
                 ),
               ),
             ],
